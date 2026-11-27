@@ -19,6 +19,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "sharp": "^0.33.5"
+    "@opennextjs/cloudflare": "^1.20.19",
+    "sharp": "^0.33.5",
+    "wrangler": "^4.168.0"
   }
 }

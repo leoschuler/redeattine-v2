@@ -8,7 +8,9 @@
     "dev:api": "npm run dev --prefix server",
     "build": "vite build",
     "build:api": "npm run build --prefix server",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:cf": "node scripts/build-cf.mjs",
+    "deploy:cf": "npm run build:cf && wrangler deploy"
   },
   "dependencies": {
     "@tiptap/core": "^2.27.3",
@@ -29,6 +31,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "sharp": "^0.33.5",
-    "vite": "^5.4.11"
+    "vite": "^5.4.11",
+    "wrangler": "^4.168.0"
   }
 }

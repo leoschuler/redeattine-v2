@@ -9,3 +9,6 @@ dist/
 next-env.d.ts
 supabase/
 .next-test/
+.wrangler/
+.open-next/
+.dev.vars*

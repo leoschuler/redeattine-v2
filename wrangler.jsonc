@@ -1,0 +1,18 @@
+{
+  // Cloudflare Workers: um Worker só para o site (Vite) e a API (Next.js via OpenNext).
+  // Build: npm run build:cf  ·  Deploy: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "redeattine-v2",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    // dist/ = build do Vite + arquivos estáticos do Next (gerado por scripts/build-cf.mjs)
+    "directory": "dist",
+    "binding": "ASSETS",
+    // Arquivo existente sai direto; o resto (/api, /sitemap.xml e rotas das SPAs) cai no worker.js.
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+  // Segredos (SUPABASE_URL, SUPABASE_SECRET_KEY, SESSION_SECRET, SITE_URL, ALLOWED_ORIGINS): `npx wrangler secret put NOME`
+}

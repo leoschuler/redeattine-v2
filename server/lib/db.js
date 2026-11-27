@@ -7,7 +7,14 @@ export const SCHEMA = 'SYS_SITE_ATTINI'
 const make = () => createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, {
   db: { schema: SCHEMA }, auth: { persistSession: false, autoRefreshToken: false },
 })
-export const db = globalThis.__attiniDb ?? (globalThis.__attiniDb = make())
+// Criado só no primeiro uso: no build (e no início do Worker na Cloudflare) as variáveis ainda não existem.
+const client = () => globalThis.__attiniDb ?? (globalThis.__attiniDb = make())
+export const db = new Proxy({}, {
+  get(_, key) {
+    const c = client(), v = c[key]
+    return typeof v === 'function' ? v.bind(c) : v
+  },
+})
 
 // Devolve os dados ou lança o erro do banco (a rota transforma em resposta legível).
 export function must({ data, error, count }) {
