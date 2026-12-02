@@ -1,10 +1,12 @@
 {
   // Cloudflare Workers: um Worker só para o site (Vite) e a API (Next.js via OpenNext).
-  // Build: npm run build:cf  ·  Deploy: npx wrangler deploy
+  // Deploy: npx wrangler deploy (já roda o build: scripts/build-cf.mjs)
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "redeattine-v2",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // O deploy (local ou Workers Builds) roda o build antes: dist/ e server/.open-next/ não vão para o git.
+  "build": { "command": "node scripts/build-cf.mjs" },
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     // dist/ = build do Vite + arquivos estáticos do Next (gerado por scripts/build-cf.mjs)
