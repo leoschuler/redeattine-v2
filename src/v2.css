@@ -105,12 +105,27 @@
 .retail-photo figcaption b { color: var(--y); font-size: 26px; display: block; letter-spacing: -.03em; }
 @media (max-width: 900px) { .retail-top { grid-template-columns: 1fr; } }
 
-/* Contato com a TINA */
-.contact-photo { position: relative; margin-top: 40px; width: min(380px, 100%); aspect-ratio: 1; border-radius: 30px; overflow: hidden; background: #1b1a17 url(/img/padrao-banner.png) center / 220px; }
-.contact-photo img { width: 100%; height: 100%; object-fit: cover; }
-.contact-photo figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; background: var(--y); color: #111; border-radius: 16px; padding: 12px 16px; font-weight: 700; font-size: 15px; }
-.contact-photo figcaption span { font-weight: 400; font-size: 13px; }
-@media (max-width: 900px) { .contact-photo { display: none; } }
+/* Contato com a TINA: o cartão inteiro leva ao WhatsApp */
+.contact-tabs { max-width: 380px; margin: 36px 0 0; }
+.contact-alt { list-style: none; margin-top: 36px; display: grid; gap: 14px; font-size: 15px; }
+.contact-alt li { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.contact-alt li > span { width: 80px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.contact-alt a { border-bottom: 1px solid rgba(255, 255, 255, .2); transition: border-color .3s, color .3s; }
+.contact-alt a:hover { color: var(--y); border-color: var(--y); }
+.wa-card { display: block; border-radius: 32px; overflow: hidden; background: #1b1a17; border: 1px solid var(--line); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.wa-card:hover { transform: translateY(-6px); box-shadow: 0 30px 80px -30px rgba(37, 211, 102, .45); }
+.wa-card figure { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #1b1a17 url(/img/padrao-banner.png) center / 220px; }
+.wa-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; transition: transform 1.2s var(--ease); }
+.wa-card:hover img { transform: scale(1.04); }
+.wa-card figcaption { position: absolute; left: 18px; bottom: 18px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; background: rgba(17, 17, 17, .78); backdrop-filter: blur(8px); color: var(--ink); border-radius: 16px; padding: 10px 16px; font-weight: 700; font-size: 14px; }
+.wa-card figcaption span { grid-column: 2; font-weight: 400; font-size: 12px; color: var(--mute); }
+.wa-card figcaption i { grid-row: span 2; width: 10px; height: 10px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 4px rgba(37, 211, 102, .25); }
+.wa-btn { display: flex; align-items: center; gap: 16px; padding: 22px 26px; background: #25d366; color: #fff; }
+.wa-btn > span:nth-child(2) { flex: 1; display: grid; gap: 2px; }
+.wa-btn b { font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.02em; }
+.wa-btn small { font-size: 13px; opacity: .85; }
+.wa-btn > span:last-child { font-size: 24px; transition: transform .4s var(--ease); }
+.wa-card:hover .wa-btn > span:last-child { transform: translateX(6px); }
 
 /* Mapa: bandeira tremulando ao lado da UF */
 .map-id { display: flex; align-items: flex-end; gap: 22px; }

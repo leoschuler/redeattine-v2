@@ -206,40 +206,12 @@ em { font-style: normal; color: var(--y); }
 
 /* Contato */
 .contact { padding-block: clamp(100px, 16vh, 180px); background: linear-gradient(var(--bg), #15130c); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-.form-card { background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 28px; padding: clamp(20px, 3vw, 40px); backdrop-filter: blur(10px); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
 .tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: rgba(255, 255, 255, .06); border-radius: 99px; padding: 5px; margin-bottom: 28px; }
 .tabs button { position: relative; z-index: 1; height: 46px; border-radius: 99px; font-weight: 600; font-size: 15px; transition: color .4s; }
 .tabs button.on { color: #111; }
 .tabs i { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); background: var(--y); border-radius: 99px; transition: transform .6s var(--ease); }
-.fields { display: grid; gap: 14px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.row:has(select[name=uf]) { grid-template-columns: 1fr 110px; }
-.field { position: relative; display: block; }
-.field input, .field select, .field textarea { width: 100%; height: 60px; padding: 24px 18px 8px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; color: var(--ink); font: inherit; font-size: 16px; outline: none; transition: border-color .3s, background .3s; appearance: none; }
-.field textarea { height: auto; min-height: 84px; resize: vertical; padding-top: 28px; }
-.field select option { background: #1a1a20; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--y); background: rgba(255, 200, 21, .05); }
-.field > span { position: absolute; left: 18px; top: 20px; font-size: 15px; color: var(--mute); pointer-events: none; transition: all .3s var(--ease); }
-.field input:focus + span, .field input:not(:placeholder-shown) + span,
-.field textarea:focus + span, .field textarea:not(:placeholder-shown) + span,
-.field select:focus + span, .field select.has + span { top: 9px; font-size: 11px; letter-spacing: .06em; color: var(--y); }
-.field em { display: block; font-size: 12px; color: #ff8a7a; margin: 6px 4px 0; }
-.field.bad input, .field.bad select { border-color: #ff8a7a; }
-.chips { border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips legend { font-size: 13px; color: var(--mute); margin-bottom: 10px; }
-.chips button { border: 1px solid rgba(255, 255, 255, .2); border-radius: 99px; padding: 9px 16px; font-size: 13px; transition: all .3s; }
-.chips button[aria-pressed=true] { background: var(--y); color: #111; border-color: var(--y); }
-.lgpd { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--mute); margin: 20px 0 10px; line-height: 1.5; cursor: pointer; }
-.lgpd input { accent-color: var(--y); width: 18px; height: 18px; margin-top: 1px; flex: none; }
-.lgpd.bad { color: #ff8a7a; }
-.sent { text-align: center; padding: 50px 10px; display: grid; gap: 16px; justify-items: center; }
-.sent-mark { width: 84px; height: 84px; border-radius: 50%; background: var(--y); color: #111; display: grid; place-items: center; font-size: 40px; font-weight: 800; animation: pop .8s var(--ease); }
-.sent h3 { font-size: 26px; letter-spacing: -.03em; }
-.sent p { color: var(--mute); }
-@keyframes pop { from { transform: scale(0) rotate(-90deg) } }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
 
 /* Rodapé */
 .ft { background: var(--y); color: #111; overflow: hidden; padding-bottom: 28px; }

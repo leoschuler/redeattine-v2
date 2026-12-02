@@ -6,7 +6,7 @@ import Hero from './Hero'
 import { Header, Footer, readAud, saveAud } from './Layout'
 import BrazilMap from './BrazilMap'
 import Offers from './Offers'
-import LeadForm from './LeadForm'
+import Contact from './Contact'
 import Blog from './Blog'
 import { STATS, INDUSTRY, RETAIL, JOIN, STORIES, BRANDS, TOTAL_CITIES, STORES } from './data'
 
@@ -155,7 +155,7 @@ export default function App() {
 
   useEffect(() => saveAud(aud), [aud])
 
-  // Qualquer elemento com data-aud/data-tab escolhe o público; data-interest pré-marca no formulário
+  // Qualquer elemento com data-aud/data-tab escolhe o público; data-interest entra na mensagem do WhatsApp
   useEffect(() => {
     const h = e => {
       const t = e.target.closest('[data-aud],[data-tab]')
@@ -371,7 +371,7 @@ export default function App() {
 
         <Blog />
 
-        <LeadForm tab={aud} setTab={setAud} preset={preset} />
+        <Contact tab={aud} setTab={setAud} preset={preset} />
       </main>
 
       <Footer />
