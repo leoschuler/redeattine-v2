@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
 import { gsap } from 'gsap'
-import { statePolys, proj, ACTIVE, isMobile, onVisible } from './three-utils'
+import { statePolys, proj, ACTIVE, isMobile, onVisible, withThree, whenNear } from './three-utils'
 import { REGIONS, TOTAL_CITIES, STORES, AREA } from './data'
 
 const flag = uf => `/flags/${uf}.png`
@@ -36,7 +35,8 @@ export default function BrazilMap() {
   const root = useRef(), canvas = useRef(), tip = useRef(), rail = useRef(), focus = useRef()
   const [sel, setSel] = useState(null)
 
-  useEffect(() => {
+  // A cena 3D (pesada) só monta quando o mapa chega perto da tela.
+  useEffect(() => whenNear(root.current, () => withThree(THREE => {
     let raf, visible = true
     const el = canvas.current, mobile = isMobile()
     const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: true, alpha: true, powerPreference: 'high-performance' })
@@ -214,7 +214,7 @@ export default function BrazilMap() {
       renderer.dispose()
       scene.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.() })
     }
-  }, [])
+  })), [])
 
   useEffect(() => {
     focus.current?.(sel)
@@ -242,7 +242,7 @@ export default function BrazilMap() {
             <button className="map-back" onClick={() => setSel(null)} tabIndex={reg === r ? 0 : -1}>← Toda a rede</button>
             <div className="map-id">
               <span className="map-uf">{r.uf}</span>
-              <span className="map-flag"><img src={flag(r.uf)} alt={`Bandeira: ${r.name}`} /></span>
+              <span className="map-flag"><img src={flag(r.uf)} alt={`Bandeira: ${r.name}`} loading="lazy" /></span>
             </div>
             <h3>{r.name}</h3>
             {r.stores > 0 && <p className="map-count"><strong>{r.stores}</strong> {r.stores > 1 ? 'lojas' : 'loja'}</p>}
@@ -270,7 +270,7 @@ export default function BrazilMap() {
         <button className={!reg ? 'on' : ''} aria-pressed={!reg} onClick={() => setSel(null)}>Toda a rede<small>{allStores ? `${STORES} lojas` : TOTAL_CITIES}</small></button>
         {REGIONS.map(r => (
           <button key={r.uf} className={reg === r ? 'on' : ''} aria-pressed={reg === r} onClick={() => setSel(r.uf)} aria-label={`${r.name}, ${count(r)}`}>
-            <img src={flag(r.uf)} alt="" />{r.uf}<small>{allStores ? r.stores : r.cities.length}</small>
+            <img src={flag(r.uf)} alt="" loading="lazy" />{r.uf}<small>{allStores ? r.stores : r.cities.length}</small>
           </button>
         ))}
       </nav>

@@ -5,7 +5,7 @@ import { cpSync, existsSync, rmSync } from 'node:fs'
 const run = (cmd, cwd = '.') => execSync(cmd, { stdio: 'inherit', cwd })
 
 if (!existsSync('server/node_modules')) run('npm ci', 'server')
-run('npx vite build')
+run('npm run build') // site + pré-render da home
 run('npx opennextjs-cloudflare build -c ../wrangler.jsonc', 'server')
 // Arquivos estáticos do Next (/_next/...) junto com os do site.
 cpSync('server/.open-next/assets', 'dist', { recursive: true })

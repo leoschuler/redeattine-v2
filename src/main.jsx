@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react'
-import { createRoot } from 'react-dom/client'
+import { startTransition } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { readAud } from './Layout'
 import './styles.css'
 import './v2.css'
 
@@ -9,7 +10,14 @@ if (/^\/admin$/i.test(location.pathname)) location.replace('/admin/' + location.
 // /blog, /blog/slug e os endereços antigos do WordPress (/2026/09/slug/) abrem o blog; o resto é a home.
 const isBlog = /^\/(blog(\/|$)|\d{4}\/\d{2}\/[^/]+)/.test(location.pathname)
 const isCadastro = /^\/cadastro\/?$/.test(location.pathname)
-const Page = isBlog ? lazy(() => import('./blog/BlogPages')) : isCadastro ? lazy(() => import('./Cadastro')) : lazy(() => import('./App'))
+const load = isBlog ? import('./blog/BlogPages') : isCadastro ? import('./Cadastro') : import('./App')
 if (!isBlog) history.scrollRestoration = 'manual'
 
-createRoot(document.getElementById('root')).render(<Suspense fallback={null}><Page /></Suspense>)
+// A home chega pronta no HTML (pré-render do build, público "lojista"): o React só assume o que já está na tela.
+// Quem escolheu "indústria" antes vê a versão dele montada do zero, como sempre.
+const root = document.getElementById('root')
+load.then(({ default: Page }) => {
+  // Em transição o React hidrata em pedaços pequenos, sem travar a página na abertura.
+  if (!isBlog && !isCadastro && root.firstElementChild && readAud() === 'lojista') startTransition(() => hydrateRoot(root, <Page />))
+  else createRoot(root).render(<Page />)
+})

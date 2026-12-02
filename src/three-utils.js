@@ -1,7 +1,21 @@
-import * as THREE from 'three'
 import geo from './geo.json'
 
-export const YELLOW = new THREE.Color('#FFC815')
+// three.js fica fora do pacote da página: baixa em paralelo e a cena monta quando chega.
+// Devolve a limpeza para o useEffect.
+export function withThree(start) {
+  let off, dead = false
+  import('./three-lib').then(THREE => { if (!dead) off = start(THREE) })
+  return () => { dead = true; off?.() }
+}
+
+// Monta só quando o elemento chega perto da tela (uma tela de folga): nada de trabalho pesado na abertura.
+export function whenNear(el, start) {
+  let off
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); off = start() } }, { rootMargin: '100% 0px' })
+  io.observe(el)
+  return () => { io.disconnect(); off?.() }
+}
+
 export const ACTIVE = new Set(geo.cities.map(c => c.uf))
 
 // Equirretangular simples centrado no Brasil; corrige o achatamento pela latitude média.
@@ -20,12 +34,14 @@ export function inPoly(x, y, poly) {
 export const statePolys = geo.states.map(s => ({ ...s, polys: s.polys.map(p => p.map(proj)) }))
 
 // Pontos aleatórios dentro do Brasil; estados da rede recebem densidade maior.
-export function sampleBrazil(n) {
+// Um estado por tarefa (é conta pesada no celular): a página não trava enquanto o mapa é sorteado.
+export async function sampleBrazil(n) {
   const area = s => s.polys.reduce((a, p) => a + Math.abs(p.reduce((s2, [x, y], i) => { const [x2, y2] = p[(i + 1) % p.length]; return s2 + x * y2 - x2 * y }, 0) / 2), 0)
   const w = statePolys.map(s => area(s) * (ACTIVE.has(s.uf) ? 4 : 1))
   const tot = w.reduce((a, b) => a + b)
   const out = []
-  statePolys.forEach((s, i) => {
+  for (const [i, s] of statePolys.entries()) {
+    await new Promise(r => setTimeout(r))
     const want = Math.round((w[i] / tot) * n)
     const pts = s.polys.flat(), xs = pts.map(p => p[0]), ys = pts.map(p => p[1])
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
@@ -33,7 +49,7 @@ export function sampleBrazil(n) {
       const x = x0 + Math.random() * (x1 - x0), y = y0 + Math.random() * (y1 - y0)
       if (s.polys.some(p => inPoly(x, y, p))) { out.push([x, y, ACTIVE.has(s.uf) ? 1 : 0]); k++ }
     }
-  })
+  }
   return out
 }
 

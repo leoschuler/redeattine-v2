@@ -117,11 +117,30 @@ Para gravar os leads em um sistema, defina no build `VITE_LEAD_ENDPOINT=https://
 - `src/Layout.jsx`: cabeçalho, rodapé e contatos (iguais na home e no blog).
 - `server/lib/blog.js`: regras dos posts (permissões, revisões, números).
 - `public/brands/`, `public/img/`, `public/flags/`: imagens do site.
+- `index.html`: título, descrição, prévia de compartilhamento e dados estruturados (Organization) da home.
+
+## SEO, IA e velocidade
+
+- **Home pré-renderizada**: `npm run build` roda o `vite build` e depois `scripts/prerender.mjs`, que grava o HTML
+  completo da home (público "lojista") em `dist/index.html`. Google, assistentes de IA (ChatGPT, Claude, Perplexity)
+  e prévias de link leem todo o texto, inclusive as lojas do mapa, sem rodar JavaScript; no navegador o React só
+  "assume" o que já está na tela. `dist/spa.html` é o HTML vazio usado pelo blog e pelo cadastro.
+  Algo na home que só funcione no navegador (`window`, `localStorage`) precisa ficar dentro de `useEffect`.
+- **Blog**: o `worker.js` preenche título, descrição, canonical, imagem de capa (WhatsApp/LinkedIn) e dados
+  estruturados (`BlogPosting`) de cada post, e põe o texto do post num `<noscript>` para quem lê sem JavaScript.
+  Post inexistente responde 404; endereço antigo do WordPress (`/2024/03/slug/`) redireciona (301) para `/blog/slug`.
+- **Compartilhamento da home**: `public/og-rede-attini.jpg` (1200×630). Os números 220 / 148 / 9 + DF estão na
+  imagem: se mudarem em `src/data.js`, refaça a imagem e atualize `index.html` e `public/llms.txt`.
+- **Para IAs**: `public/llms.txt` resume a rede (números, benefícios, contato). Mesma regra dos números acima.
+- **Velocidade**: fonte Sora servida do próprio site (`public/fonts/`), three.js carregado à parte, mapa 3D montado
+  só quando chega perto da tela.
+- **Cloudflare**: em *Security → Bots*, deixe desligado o bloqueio de "AI Scrapers and Crawlers" e o robots.txt
+  gerenciado, senão os assistentes de IA não leem o site.
+- **Depois de publicar**: envie o sitemap no Google Search Console e no Bing Webmaster Tools (o Bing alimenta o
+  ChatGPT e o Copilot); teste a prévia em developers.facebook.com/tools/debug e linkedin.com/post-inspector.
 
 ## Limites conhecidos
 
-- **Prévia ao compartilhar um post** (WhatsApp, LinkedIn) mostra título e imagem gerais da Rede Attini.
-  Agora que existe back-end na Vercel, dá para gerar a prévia de cada post.
 - Spam nos comentários: há campo-isca e limite por e-mail; se passar disso, entra um captcha.
 
 ## Antes de publicar

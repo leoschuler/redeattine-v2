@@ -275,7 +275,7 @@ export default function App() {
             <p className="manifesto-txt">{MANIFESTO.split(' ').map((w, i) => <span className="w" key={i}>{w} </span>)}</p>
           </div>
           <figure className="manifesto-img reveal-img">
-            <img src="/img/origem.jpg" alt="Formiga cortadeira carregando uma folha muitas vezes maior que ela" loading="lazy" />
+            <img src="/img/origem.webp" alt="Formiga cortadeira carregando uma folha muitas vezes maior que ela" loading="lazy" />
             <figcaption>Uma formiga carrega muitas vezes o próprio peso. A colônia move o terreno.</figcaption>
           </figure>
         </section>

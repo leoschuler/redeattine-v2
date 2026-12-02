@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
-import * as THREE from 'three'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { sampleBrazil, isMobile, onVisible, reducedMotion } from './three-utils'
+import { sampleBrazil, isMobile, onVisible, reducedMotion, withThree } from './three-utils'
 import { TOTAL_CITIES, STORES, AREA } from './data'
 import { AudSwitch } from './Layout'
 
@@ -76,7 +75,7 @@ export default function Hero({ aud }) {
     gsap.fromTo('.hero-sub-a, .hero-a .ctas', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.06 })
   }, [aud])
 
-  useEffect(() => {
+  useEffect(() => withThree(THREE => {
     let raf, visible = true, disposed = false
     const el = canvas.current
     const renderer = new THREE.WebGLRenderer({ canvas: el, antialias: false, alpha: true })
@@ -110,7 +109,6 @@ export default function Hero({ aud }) {
       // Mobile: logo e mapa ficam no terço de cima; o texto ocupa a metade de baixo
       const textW = mobile ? visW * 0.9 : Math.min(visW * 0.86, visH * 1.35, 13)
       const txt = sampleLogo(logo, N, textW)
-      const br = sampleBrazil(N)
       const sB = mobile ? Math.min((visH * 0.48) / 8.6, (visW * 0.9) / 8.5) : Math.min((visH * 0.82) / 8.6, (visW * 0.5) / 8.5)
       const offX = mobile ? 0 : visW * 0.2
       const yA = visH * (mobile ? 0.15 : 0.22)
@@ -118,12 +116,17 @@ export default function Hero({ aud }) {
       const A = new Float32Array(N * 3), B = new Float32Array(N * 3), R = new Float32Array(N * 3)
       for (let i = 0; i < N; i++) {
         A.set([txt[i][0], txt[i][1] + yA, 0], i * 3)
-        const b = br[i % br.length]
-        B.set([b[0] * sB + offX, b[1] * sB + offY, b[2]], i * 3)
         R.set([Math.random(), Math.random(), Math.random()], i * 3)
       }
       geom.setAttribute('aA', new THREE.BufferAttribute(A, 3))
-      geom.setAttribute('aB', new THREE.BufferAttribute(B, 3))
+      const aB = new THREE.BufferAttribute(B, 3)
+      geom.setAttribute('aB', aB)
+      // O Brasil (destino do morph) só entra em cena quando o visitante rola: sorteado aos poucos, sem travar a abertura.
+      sampleBrazil(N).then(br => {
+        if (disposed) return
+        for (let i = 0; i < N; i++) { const b = br[i % br.length]; B.set([b[0] * sB + offX, b[1] * sB + offY, b[2]], i * 3) }
+        aB.needsUpdate = true
+      })
       geom.setAttribute('aR', new THREE.BufferAttribute(R, 3))
       points = new THREE.Points(geom, mat)
       points.frustumCulled = false
@@ -163,7 +166,7 @@ export default function Hero({ aud }) {
       removeEventListener('pointermove', mouse); removeEventListener('resize', size)
       geom.dispose(); mat.dispose(); renderer.dispose()
     }
-  }, [])
+  }), [])
 
   return (
     <section className="hero" ref={root} id="topo">

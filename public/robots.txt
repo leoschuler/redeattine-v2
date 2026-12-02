@@ -1,5 +1,8 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
+# Leitura pública do blog: o Google busca os posts por aqui ao renderizar as páginas.
+Allow: /api/posts
+Allow: /api/categories
 
 Sitemap: https://www.redeattini.com.br/sitemap.xml

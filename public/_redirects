@@ -1,4 +1,7 @@
 /api/*        https://attini-site-api.vercel.app/api/:splat  200
 /sitemap.xml  https://attini-site-api.vercel.app/api/sitemap  200
+/blog         /spa.html          200
+/blog/*       /spa.html          200
+/cadastro     /spa.html          200
 /admin/*      /admin/index.html  200
 /*            /index.html        200

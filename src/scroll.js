@@ -4,10 +4,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export const lenis = new Lenis({ lerp: 0.1, smoothWheel: !matchMedia('(prefers-reduced-motion: reduce)').matches })
-lenis.on('scroll', ScrollTrigger.update)
-gsap.ticker.add(t => lenis.raf(t * 1000))
-gsap.ticker.lagSmoothing(0)
+// No build (pré-render da home, em Node) não há janela: o Lenis só nasce no navegador.
+export const lenis = typeof window === 'undefined' ? null : new Lenis({ lerp: 0.1, smoothWheel: !matchMedia('(prefers-reduced-motion: reduce)').matches })
+if (lenis) {
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add(t => lenis.raf(t * 1000))
+  gsap.ticker.lagSmoothing(0)
+}
 
 // Seções fixadas (pin) medem 0 no topo enquanto presas; mede pelo spacer.
 const yOf = sel => {

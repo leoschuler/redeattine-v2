@@ -6,7 +6,7 @@
     "dev": "node scripts/dev.mjs",
     "dev:site": "vite",
     "dev:api": "npm run dev --prefix server",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "build:api": "npm run build --prefix server",
     "preview": "vite preview",
     "build:cf": "node scripts/build-cf.mjs",

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 // Plano B enquanto o Supabase não responde (posts reais de nov/2026)
 const FALLBACK = [
   { t: 'Milhões movimentados em poucas horas: a 4ª edição do CONEXÃO ATTINI já tem data marcada', link: '/blog/milhoes-movimentados-em-poucas-horas-a-4aedicao-do-conexao-attini-ja-tem-data-marcada', date: '2026-09-08', ex: 'O CONEXÃO ATTINI é o encontro que reúne lojistas e indústrias do setor de materiais de construção em um só ambiente, com rodadas de negociação, aprendizado e conexão.', img: '/img/conexao.webp' },
-  { t: 'Lojistas Attini ganham página na Revista ANAMACO e comprovam a força da rede', link: '/blog/lojistas-attini-ganham-pagina-na-revista-anamaco-e-comprovam-a-forca-da-rede', date: '2026-08-20', ex: 'Ser parte da Rede Attini vai muito além das rodadas de negócios. É também sobre visibilidade, credibilidade e portas que se abrem.', img: '/img/anamaco.jpg' },
+  { t: 'Lojistas Attini ganham página na Revista ANAMACO e comprovam a força da rede', link: '/blog/lojistas-attini-ganham-pagina-na-revista-anamaco-e-comprovam-a-forca-da-rede', date: '2026-08-20', ex: 'Ser parte da Rede Attini vai muito além das rodadas de negócios. É também sobre visibilidade, credibilidade e portas que se abrem.', img: '/img/anamaco.webp' },
   { t: 'Sucessão familiar: o legado além do sobrenome', link: '/blog/sucessao-familiar-o-legado-alem-do-sobrenome', date: '2026-03-06', ex: 'A longevidade de uma loja de material de construção está diretamente ligada à sua capacidade de transição.', img: 'https://www.redeattini.com.br/wp-content/uploads/2026/03/Sucessao-familiar-BLOG.jpg-768x480.jpeg' },
 ]
 

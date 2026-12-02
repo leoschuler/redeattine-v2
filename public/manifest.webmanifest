@@ -1,0 +1,14 @@
+{
+  "name": "Rede Attini",
+  "short_name": "Attini",
+  "description": "220 lojas de material de construção em 9 estados e no DF. Sua loja, com a força de uma rede inteira.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
